@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111827" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <title>Pomodoro</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Pomodoro</h1>
+      <div class="spacer"></div>
+      <button id="themeToggle" title="Tema Değiştir">🌓</button>
+      <button id="installBtn" hidden>Uygulamayı Yükle</button>
+      <button id="notifyBtn" title="Bildirim İzni">🔔</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel timer-panel">
+        <div class="status-row">
+          <span id="phaseLabel" class="badge">Hazır</span>
+          <span id="cycleInfo" class="muted"></span>
+        </div>
+        <div id="timeDisplay" class="time-display">25:00</div>
+        <div class="controls">
+          <button id="startBtn" class="primary">Başlat</button>
+          <button id="pauseBtn" disabled>Duraklat</button>
+          <button id="resumeBtn" class="primary" disabled>Devam</button>
+          <button id="skipBtn" disabled>Atla</button>
+          <button id="stopBtn" disabled>Bitir</button>
+        </div>
+        <div class="current-task">
+          <label>Aktif Görev:</label>
+          <select id="activeTaskSelect"></select>
+        </div>
+      </section>
+
+      <section class="panel tasks-panel">
+        <h2>Görevler</h2>
+        <form id="taskForm" class="task-form">
+          <input id="taskTitle" placeholder="Yeni görev..." required />
+          <button type="submit">Ekle</button>
+        </form>
+        <ul id="taskList" class="task-list"></ul>
+      </section>
+
+      <section class="panel settings-panel">
+        <h2>Ayarlar</h2>
+        <div class="grid">
+          <label>Odak (dk)
+            <input id="focusMin" type="number" min="1" value="25" />
+          </label>
+          <label>Kısa Mola (dk)
+            <input id="breakMin" type="number" min="1" value="5" />
+          </label>
+          <label>Uzun Mola (dk)
+            <input id="longBreakMin" type="number" min="1" value="15" />
+          </label>
+          <label>Tur (uzun mola öncesi)
+            <input id="cycles" type="number" min="1" value="4" />
+          </label>
+          <label>Otomatik Geçiş
+            <input id="autoStart" type="checkbox" />
+          </label>
+          <label>Ses Seviyesi
+            <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel stats-panel">
+        <h2>İstatistikler (Bugün)</h2>
+        <div class="stats">
+          <div><span id="todayFocus">0</span> dk odak</div>
+          <div><span id="todaySessions">0</span> seans</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Yerel, çevrimdışı çalışır. PWA olarak kurulabilir.</span>
+    </footer>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+  </html>
+
